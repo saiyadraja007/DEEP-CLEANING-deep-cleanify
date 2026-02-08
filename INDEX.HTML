@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Cleanify - Professional Deep Cleaning</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fa;
+            color: #333;
+        }
+
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952') no-repeat center/cover;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .section {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #1e88e5;
+        }
+
+        .contact {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        button {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DEEP CLEANIFY</h1>
+        <p>Professional Deep Cleaning Services</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1>We Make Your Space Shine ✨</h1>
+    </div>
+
+    <div class="section" id="services">
+        <h2 style="text-align:center">Our Services</h2>
+        <div class="services">
+            <div class="card">
+                <h3>Home Deep Cleaning</h3>
+                <p>Complete house deep cleaning with eco-friendly products.</p>
+            </div>
+
+            <div class="card">
+                <h3>Office Cleaning</h3>
+                <p>Professional office and workspace cleaning solutions.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kitchen & Bathroom</h3>
+                <p>Specialized cleaning for kitchen and washroom areas.</p>
+            </div>
+
+            <div class="card">
+                <h3>Sofa & Carpet Cleaning</h3>
+                <p>Deep cleaning for sofas, carpets, and upholstery.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="about">
+        <h2 style="text-align:center">About Deep Cleanify</h2>
+        <p style="text-align:center; max-width:800px; margin:auto;">
+            Deep Cleanify is a trusted professional deep cleaning service provider. 
+            We use modern equipment and trained staff to deliver high-quality cleaning 
+            for homes, offices, and commercial spaces.
+        </p>
+    </div>
+
+    <div class="section" id="contact">
+        <h2 style="text-align:center">Contact Us / Booking</h2>
+        <div class="contact">
+            <p><b>Phone / WhatsApp:</b> +91-9723086229</p>
+            <p><b>Email:</b> saiyedraja007@gmail.com</p>
+            <p><b>Address:</b> Your City, India</p>
+
+            <h3>Book Your Cleaning Service</h3>
+
+            <p style="font-weight:bold">Please fill the form below to confirm your booking:</p>
+
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeBQmHJYEhS0ZGhipMwmG5Tjp9Go7tqzuDO6QIxJ8eun2FrXQ/viewform?embedded=true" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+            <br><br>
+
+            <p style="text-align:center; font-weight:bold;">OR Contact Us Directly on WhatsApp</p>
+
+            <a href="https://wa.me/919723086229" target="_blank">
+                <button>Chat on WhatsApp</button>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Deep Cleanify. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function sendBooking(e) {
+            e.preventDefault();
+
+            const name = document.querySelector('input[placeholder="Your Name"]').value;
+            const mobile = document.querySelector('input[placeholder="Mobile Number"]').value;
+            const email = document.querySelector('input[placeholder="Your Email"]').value;
+            const service = document.querySelector('select').value;
+            const message = document.querySelector('textarea').value;
+
+            if (service === "Select Service") {
+                alert("Please select a service");
+                return;
+            }
+
+            const text = `New Booking from Deep Cleanify%0A%0AName: ${name}%0AMobile: ${mobile}%0AEmail: ${email}%0AService: ${service}%0AMessage: ${message}`;
+
+            const whatsappURL = `https://wa.me/919723086229?text=${text}`;
+
+            window.open(whatsappURL, "_blank");
+
+            alert("Booking sent on WhatsApp successfully!");
+        }
+    </script>
+</body>
+</html>
